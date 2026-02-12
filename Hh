@@ -1,0 +1,124 @@
+clear
+
+n = 3;
+delx = 10; delt = 10;k = 0.835;
+lambda = k*delt /(delx^2);
+plambda = 2*(1+lambda)*ones(n,1);
+B = zeros(n,n); B = diag(plambda);
+C = diag(-lambda*ones(1,n-1),1);
+D = diag(-lambda*ones(1,n-1),-1);
+A = B + C + D;
+
+mlambda = 2*(1-lambda);
+
+%Left
+T01 = 75; T02 = T01; T03 = T01; 
+
+%Right
+T41 = 50; T42 = T41; T43 = T41; 
+
+%bottom
+T10 = 0; T20 = T10; T30 = T10; 
+
+%top
+T14 = 100; T24 = T14; T34 = T14; 
+
+% initial condition
+T11 = 0; T12 = T11; T13 = T11; 
+T21 = T11; T22 = T11; T23 = T11;
+T31 = T11; T32 = T11; T33 = T11;
+
+%timestep 1
+disp('first half')
+% i = 1; j = 1,2,3
+b(1) = lambda * T01 + mlambda * T11 + lambda * T21 +  lambda * T10; 
+b(2) = lambda * T02 + mlambda * T12 + lambda * T22; 
+b(3) = lambda * T03 + mlambda * T13 + lambda * T23 + lambda * T14; 
+x = A\b'
+T11 = x(1); T12 = x(2); T13 = x(3); 
+
+
+% i = 2; j = 1,2,3
+b(1) = lambda * T11 + mlambda * T21 + lambda * T31 +  lambda * T20 
+b(2) = lambda * T12 + mlambda * T22 + lambda * T32 ;
+b(3) = lambda * T13 + mlambda * T23 + lambda * T33 +  lambda * T24 ;
+x = A\b'
+T21 = x(1); T22 = x(2); T23 = x(3); 
+
+
+% i = 3; j = 1,2,3
+b(1) = lambda * T21 + mlambda * T31 + lambda * T41 +  lambda * T30; 
+b(2) = lambda * T22 + mlambda * T32 + lambda * T42 ;
+b(3) = lambda * T23 + mlambda * T33 + lambda * T43 +  lambda * T34 ;
+x = A\b'
+T31 = x(1); T32 = x(2); T33 = x(3);
+
+disp('Second half')
+% j = 1; i = 1,2,3
+b(1) = lambda * T10 + mlambda * T11 + lambda * T12 +  lambda * T01; 
+b(2) = lambda * T20 + mlambda * T21 + lambda * T22; 
+b(3) = lambda * T30 + mlambda * T31 + lambda * T32 + lambda * T41; 
+x = A\b'
+T11 = x(1); T21 = x(2); T31 = x(3);
+
+% j = 2; i = 1,2,3
+b(1) = lambda * T11 + mlambda * T12 + lambda * T13 +  lambda * T02; 
+b(2) = lambda * T21 + mlambda * T22 + lambda * T23; 
+b(3) = lambda * T31 + mlambda * T32 + lambda * T33 + lambda * T42; 
+x = A\b'
+T12 = x(1); T22 = x(2); T32 = x(3);
+
+% j = 3; i = 1,2,3
+b(1) = lambda * T12 + mlambda * T13 + lambda * T14 +  lambda * T03; 
+b(2) = lambda * T22 + mlambda * T23 + lambda * T24; 
+b(3) = lambda * T32 + mlambda * T33 + lambda * T34 + lambda * T43; 
+x = A\b'
+T13 = x(1); T23 = x(2); T33 = x(3);
+
+% % timestep 2
+% %timestep 1
+% disp('first half')
+% % i = 1; j = 1,2,3
+% b(1) = lambda * T01 + mlambda * T11 + lambda * T21 +  lambda * T10; 
+% b(2) = lambda * T02 + mlambda * T12 + lambda * T22; 
+% b(3) = lambda * T03 + mlambda * T13 + lambda * T23 + lambda * T14; 
+% x = A\b'
+% T11 = x(1); T12 = x(2); T13 = x(3); 
+% 
+% 
+% % i = 2; j = 1,2,3
+% b(1) = lambda * T11 + mlambda * T21 + lambda * T31 +  lambda * T20 
+% b(2) = lambda * T12 + mlambda * T22 + lambda * T32 ;
+% b(3) = lambda * T13 + mlambda * T23 + lambda * T33 +  lambda * T24 ;
+% x = A\b'
+% T21 = x(1); T22 = x(2); T23 = x(3); 
+% 
+% 
+% % i = 3; j = 1,2,3
+% b(1) = lambda * T21 + mlambda * T31 + lambda * T41 +  lambda * T30; 
+% b(2) = lambda * T22 + mlambda * T32 + lambda * T42 ;
+% b(3) = lambda * T23 + mlambda * T33 + lambda * T43 +  lambda * T34 ;
+% x = A\b'
+% T31 = x(1); T32 = x(2); T33 = x(3);
+% 
+% display('Second half')
+% % j = 1; i = 1,2,3
+% b(1) = lambda * T10 + mlambda * T11 + lambda * T12 +  lambda * T01; 
+% b(2) = lambda * T20 + mlambda * T21 + lambda * T22; 
+% b(3) = lambda * T30 + mlambda * T31 + lambda * T32 + lambda * T41; 
+% x = A\b'
+% T11 = x(1); T21 = x(2); T31 = x(3);
+% 
+% % j = 2; i = 1,2,3
+% b(1) = lambda * T11 + mlambda * T12 + lambda * T13 +  lambda * T02; 
+% b(2) = lambda * T21 + mlambda * T22 + lambda * T23; 
+% b(3) = lambda * T31 + mlambda * T32 + lambda * T33 + lambda * T42; 
+% x = A\b'
+% T12 = x(1); T22 = x(2); T32 = x(3);
+% 
+% % j = 3; i = 1,2,3
+% b(1) = lambda * T12 + mlambda * T13 + lambda * T14 +  lambda * T03; 
+% b(2) = lambda * T22 + mlambda * T23 + lambda * T24; 
+% b(3) = lambda * T32 + mlambda * T33 + lambda * T34 + lambda * T43; 
+% x = A\b'
+% T13 = x(1); T23 = x(2); T33 = x(3);
